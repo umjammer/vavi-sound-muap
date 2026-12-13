@@ -5,6 +5,40 @@
   <artifactId>vavi-sound-muap</artifactId>
   <version>0.0.10</version>
 
+  <profiles>
+    <profile>
+      <id>local</id>
+      <activation>
+        <file>
+          <exists>${basedir}/local.properties</exists>
+        </file>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>properties-maven-plugin</artifactId>
+            <version>1.5.0</version>
+            <executions>
+              <execution>
+                <id>read-properties</id>
+                <phase>initialize</phase>
+                <goals>
+                  <goal>read-project-properties</goal>
+                </goals>
+                <configuration>
+                  <files>
+                    <file>${basedir}/local.properties</file>
+                  </files>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+
   <build>
     <plugins>
       <plugin>
@@ -13,9 +47,6 @@
         <version>3.16.0</version>
         <configuration>
           <release>25</release>
-          <testExcludes>
-            <testExclude>player/RSoundChip.java</testExclude>
-          </testExcludes>
         </configuration>
       </plugin>
       <plugin>
@@ -25,7 +56,7 @@
         <configuration>
           <forkCount>1</forkCount>
           <environmentVariables>
-            <DTA>tmp/MUAP/IV</DTA>
+            <DTA>${dta}</DTA> <!-- for c# compiler -->
           </environmentVariables>
           <argLine>
             -Djava.util.logging.config.file=${project.build.testOutputDirectory}/logging.properties
@@ -65,7 +96,7 @@
     <dependency>
       <groupId>com.github.umjammer</groupId> <!-- vavi / com.github.umjammer -->
       <artifactId>vavi-sound-mdsound</artifactId>
-      <version>0.0.31</version>
+      <version>0.0.32</version>
       <exclusions>
         <exclusion>
           <groupId>com.fasterxml.jackson.core</groupId>
