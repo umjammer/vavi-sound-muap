@@ -2060,9 +2060,9 @@ divsafe1:
 //arpp1:
         r.al = (byte) muap98.objectBuf.get(r.di).dat;
         r.ah = (byte) muap98.objectBuf.get(r.di + 1).dat; // Note code might not exist
-        if (r.al != 0xf4) {
+        if ((r.al & 0xff) != 0xf4) {
             // Is tone length code stored?
-            if (r.al == 0xfa) {
+            if ((r.al & 0xff) == 0xfa) {
                 // Multiple detune mode?
                 r.push(r.di);
                 r.setCx((short) 9);

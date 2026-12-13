@@ -2704,7 +2704,7 @@ class Nax {
 
         if (reg.carry ||  // Range check
                 (((m_mode[2] & 0x80) == 0) &&  // PCM 1MB?
-                (reg.di > 0x8000) // 512KB range check
+                ((reg.di & 0xffff) > 0x8000) // 512KB range check
         )
         ) {
             pcmload9();

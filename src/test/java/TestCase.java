@@ -57,6 +57,11 @@ class TestCase {
     String muapDotNet;
 
     @Property
+    String dta;
+    @Property
+    String pcm;
+
+    @Property
     String dir;
 
     @Property
@@ -76,8 +81,8 @@ class TestCase {
 
         System.setProperty("muap.volume", "%4.2f".formatted(volume));
 
-        System.setProperty("muap.dir.dta", "tmp/MUAP/IV");
-        System.setProperty("muap.dir.pcm", "tmp/MUAP/PCM");
+        System.setProperty("muap.dir.dta", dta);
+        System.setProperty("muap.dir.pcm", pcm);
 
         muap.console.Program.isTest = true;
 
